@@ -1019,6 +1019,16 @@ class LiveCaptionService : Service() {
     private fun togglePause() {
         isPaused = !isPaused
         CaptionSessionBus.setPaused(isPaused)
+        // Updating the existing notification requires POST_NOTIFICATIONS on Android 13+; without the
+        // check this throws SecurityException on some OEM builds (and is a lint error).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.notify(NOTIFICATION_ID, buildNotification(CaptionSessionBus.state.value.activeSource, isPaused))
     }
