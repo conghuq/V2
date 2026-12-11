@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">EchoCap</string>
+    <string name="app_name" translatable="false">EchoCap</string>
     <string name="app_tagline">Phụ đề trực tiếp offline &amp; đa ngôn ngữ</string>
     <string name="notification_channel_name">EchoCap Live Caption</string>
     <string name="notification_channel_desc">Dịch vụ tạo phụ đề trực tiếp từ âm thanh hệ thống và micro</string>

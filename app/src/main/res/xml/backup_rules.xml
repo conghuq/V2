@@ -14,5 +14,4 @@
     <exclude domain="database" path="echocap_history.db-wal" />
     <exclude domain="file" path="datastore" />
     <exclude domain="file" path="vosk_models" />
-    <exclude domain="cache" path="." />
 </full-backup-content>

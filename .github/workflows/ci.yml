@@ -50,10 +50,8 @@ jobs:
 
       - name: Android lint
         id: lint
-        # TEMPORARY (next commit): non-blocking only so the findings can be surfaced as check
-        # annotations (artifact/log downloads are not always reachable). Flips back to blocking once
-        # the baseline is fixed.
-        continue-on-error: true
+        # Blocking gate. Findings are additionally re-emitted as check annotations below, because
+        # Gradle logs/artifacts are not reachable from every environment.
         run: ./gradlew --no-daemon lintDebug
 
       - name: Surface lint findings
