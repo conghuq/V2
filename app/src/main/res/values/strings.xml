@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name" translatable="false">EchoCap</string>
+    <string name="app_tagline">Phụ đề trực tiếp offline &amp; đa ngôn ngữ</string>
+    <string name="notification_channel_name">EchoCap Live Caption</string>
+    <string name="notification_channel_desc">Dịch vụ tạo phụ đề trực tiếp từ âm thanh hệ thống và micro</string>
+    <string name="notification_title_running">EchoCap đang tạo phụ đề trực tiếp</string>
+    <string name="notification_text_system">Đang thu âm thanh hệ thống (kể cả khi tắt tiếng)</string>
+    <string name="notification_text_mic">Đang thu âm thanh môi trường qua Micro</string>
+    <string name="notification_action_pause">Tạm dừng</string>
+    <string name="notification_action_resume">Tiếp tục</string>
+    <string name="notification_action_stop">Dừng</string>
+
+    <!-- Capture / engine status messages (service + overlay layer) -->
+    <string name="error_missing_record_audio">Thiếu quyền Micro/Ghi âm (RECORD_AUDIO). Vui lòng cấp quyền trong ứng dụng.</string>
+    <string name="error_system_audio_needs_android10">Thu âm thanh hệ thống yêu cầu Android 10 trở lên. Đang chuyển sang Micro.</string>
+    <string name="error_projection_denied">Chưa được cấp quyền MediaProjection để thu âm thanh hệ thống.</string>
+    <string name="error_projection_init_failed">Không thể khởi tạo MediaProjection.</string>
+    <string name="error_projection_missing">MediaProjection chưa được khởi tạo.</string>
+    <string name="error_playback_capture_init">Không thể khởi tạo AudioPlaybackCapture trên thiết bị này.</string>
+    <string name="error_capture_permission">Không có quyền thu âm thanh: %1$s</string>
+    <string name="error_capture_loop">Lỗi luồng thu âm thanh: %1$s</string>
+    <string name="error_audio_device_lost">Thiết bị thu âm thanh bị ngắt. Vui lòng bật lại phụ đề trực tiếp.</string>
+    <string name="error_audio_record_failed">Không đọc được dữ liệu âm thanh từ thiết bị.</string>
+    <string name="notice_device_recognizer">Đang dùng nhận diện thiết bị cho Micro. Tải gói Vosk để dùng offline hoàn toàn.</string>
+    <string name="notice_missing_model">Chưa tải gói offline %1$s — đang dùng AI đa ngôn ngữ.</string>
+    <string name="notice_switched_to_ai">Tự nhận diện: %1$s — đang dùng AI đa ngôn ngữ (tải gói Offline để giảm trễ hơn nữa).</string>
+    <string name="notice_ai_interrupted">AI tạm gián đoạn, đang giữ nhận diện cục bộ.</string>
+    <string name="partial_detecting_language">Đang nhận diện ngôn ngữ đang nói…</string>
+
+    <!-- Floating caption overlay -->
+    <string name="overlay_listening_system">Đang lắng nghe âm thanh hệ thống…</string>
+    <string name="overlay_listening_mic">Đang lắng nghe micro…</string>
+    <string name="overlay_paused">Phụ đề đang tạm dừng</string>
+    <string name="overlay_source_label">GỐC</string>
+    <string name="overlay_translation_label">DỊCH</string>
+    <string name="overlay_language_auto">TỰ ĐỘNG</string>
+</resources>

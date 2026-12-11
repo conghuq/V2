@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English translation of the service / overlay layer.
+  Screen-level copy (Studio, Models, History, Settings) is still Vietnamese-only; see docs/I18N.md.
+-->
+<resources>
+    <string name="app_tagline">Offline &amp; multilingual live captions</string>
+    <string name="notification_channel_name">EchoCap Live Caption</string>
+    <string name="notification_channel_desc">Creates live captions from system audio and the microphone</string>
+    <string name="notification_title_running">EchoCap is captioning live</string>
+    <string name="notification_text_system">Capturing system audio (even when muted)</string>
+    <string name="notification_text_mic">Capturing the microphone</string>
+    <string name="notification_action_pause">Pause</string>
+    <string name="notification_action_resume">Resume</string>
+    <string name="notification_action_stop">Stop</string>
+
+    <string name="error_missing_record_audio">Microphone permission (RECORD_AUDIO) is missing. Please grant it in the app.</string>
+    <string name="error_system_audio_needs_android10">System audio capture requires Android 10+. Switching to microphone.</string>
+    <string name="error_projection_denied">MediaProjection permission was not granted, so system audio cannot be captured.</string>
+    <string name="error_projection_init_failed">Could not initialise MediaProjection.</string>
+    <string name="error_projection_missing">MediaProjection is not initialised.</string>
+    <string name="error_playback_capture_init">AudioPlaybackCapture could not be initialised on this device.</string>
+    <string name="error_capture_permission">No permission to capture audio: %1$s</string>
+    <string name="error_capture_loop">Audio capture thread failed: %1$s</string>
+    <string name="error_audio_device_lost">The audio input device was disconnected. Please start live captions again.</string>
+    <string name="error_audio_record_failed">Could not read audio data from the device.</string>
+    <string name="notice_device_recognizer">Using the device speech recogniser for the microphone. Download a Vosk pack for fully offline use.</string>
+    <string name="notice_missing_model">Offline pack for %1$s is not downloaded — using multilingual AI.</string>
+    <string name="notice_switched_to_ai">Detected: %1$s — using multilingual AI (download the offline pack for lower latency).</string>
+    <string name="notice_ai_interrupted">AI temporarily unavailable; keeping on-device recognition.</string>
+    <string name="partial_detecting_language">Detecting the spoken language…</string>
+
+    <string name="overlay_listening_system">Listening to system audio…</string>
+    <string name="overlay_listening_mic">Listening to the microphone…</string>
+    <string name="overlay_paused">Captions are paused</string>
+    <string name="overlay_source_label">SOURCE</string>
+    <string name="overlay_translation_label">TRANSLATION</string>
+    <string name="overlay_language_auto">AUTO</string>
+</resources>
