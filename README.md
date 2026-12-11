@@ -7,10 +7,6 @@ trình duyệt, nhạc và micro môi trường — với chế độ **offline 
 **AI đa ngôn ngữ** (Firebase AI Logic). Ứng dụng được thiết kế cho người khiếm thính: tương phản cao,
 cảnh báo âm thanh lớn bằng rung + nháy viền, và dịch song ngữ tuỳ chọn.
 
-<p align="center">
-  <img src="docs/images/echocap-screenshot.jpg" alt="EchoCap đang tạo phụ đề cho video tiếng Anh" width="320" />
-</p>
-
 ## Tính năng
 
 - **Nhận diện offline độ trễ thấp (Vosk)**: xử lý PCM 16 kHz ngay trên CPU thiết bị, không cần mạng.
