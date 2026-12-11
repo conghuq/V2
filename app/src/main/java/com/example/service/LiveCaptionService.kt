@@ -159,7 +159,7 @@ class LiveCaptionService : Service() {
      * pause) launched its own request, so a burst of speech could have dozens of 10-18 s calls in
      * flight, burning Firebase quota and rewriting segments out of order.
      */
-    private val aiSemaphore = Semaphore(permit = 2)
+    private val aiSemaphore = Semaphore(permits = 2)
     private val aiPendingCount = java.util.concurrent.atomic.AtomicInteger(0)
     private var speechFallback: OnDeviceSpeechFallback? = null
     private var sessionId: String = UUID.randomUUID().toString()

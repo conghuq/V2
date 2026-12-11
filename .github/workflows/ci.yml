@@ -32,7 +32,21 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee gradle-unit-tests.log
+
+      # Logs are not always reachable from every environment; annotations always are. This turns
+      # the first Kotlin/Gradle error into a check annotation so failures are diagnosable.
+      - name: Surface Gradle failure
+        if: failure()
+        run: |
+          if [ -f gradle-unit-tests.log ]; then
+            grep -E "^e: |error:|FAILED|Execution failed|Caused by:|What went wrong|Could not resolve" \
+              gradle-unit-tests.log | head -n 40 | while IFS= read -r line; do
+                echo "::error title=Gradle::$line"
+              done
+          fi
 
       - name: Android lint
         # Non-blocking on purpose: this is the first time lint gates the project. Flip
@@ -48,6 +62,8 @@ jobs:
           path: |
             app/build/reports/tests/**
             app/build/reports/lint-results-debug.html
+            gradle-unit-tests.log
+          if-no-files-found: ignore
 
   assemble:
     name: Build debug APK
