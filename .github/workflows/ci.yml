@@ -49,9 +49,8 @@ jobs:
           fi
 
       - name: Android lint
-        # Non-blocking on purpose: this is the first time lint gates the project. Flip
-        # continue-on-error to false once the baseline is clean (see docs/ARCHITECTURE.md).
-        continue-on-error: true
+        # Blocking: the baseline is clean (lint exits 0 on this branch). If a future rule starts
+        # failing on untouched code, add a baseline file rather than making this non-blocking again.
         run: ./gradlew --no-daemon lintDebug
 
       - name: Upload test reports
